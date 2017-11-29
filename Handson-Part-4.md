@@ -21,8 +21,6 @@
 
 `$ sudo mkdir -p /opt/stackstorm/packs/handson/actions/chains`
 
-`$ sudo mkdir /opt/stackstorm/packs/handson/rules`
-
 ## ActionChain形式のWorkflowを作成する
 `/opt/stackstorm/packs/handson/actions/chains/port_up.yaml`を作成します。
 
@@ -53,7 +51,7 @@ chain:
         
         {{ interface }} status:
         ```
-        {{ get_interface_status.result }}
+        {{ get_interface_status.result.raw | to_yaml_string }}
         ```
 ```
 
@@ -153,6 +151,6 @@ commit and-quit
 2つ目のメッセージが今回作成したWorkflowから出力されたものです。
 `ge-0/0/2`が本当にUPしているか確認してみましょう。
 
-$ st2 run napalm.get_interfaces hostname='172.16.0.101' interface='ge-0/0/2'
+`$ st2 run napalm.get_interfaces hostname='172.16.0.101' interface='ge-0/0/2'`
 
 ポートが上がっていたら、「自動復旧(AR)+担当者への通知」が成功です。
