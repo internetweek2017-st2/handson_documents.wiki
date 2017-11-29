@@ -3,11 +3,7 @@
 ### Napalm packのインストール(@st2-node)
 以下のコマンドを実行してください。
 
-※現時点で未だPRがマージされていないため、レポジトリ指定でインストール
-
-`$ st2 pack install https://github.com/userlocalhost/stackstorm-napalm=action/loadconfig`
-
-<strike>`$ st2 pack install napalm`</strike>
+`$ st2 pack install napalm`
 
 インストールが完了したら、以下のコマンドでActionが追加されたことを確認してください。
 
