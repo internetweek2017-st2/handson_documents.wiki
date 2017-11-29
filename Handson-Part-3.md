@@ -206,7 +206,8 @@ Part2で実習したように、Ruleを作成することによってvSRXへの�
 「sensuのアラートを検知したらr1のge-0/0/2をadmin upする」ように、
 Ruleに↓の内容を書いていきます。
 
-$ vim ~/handson.ge-002_up.yaml
+`$ vim ~/handson.ge-002_up.yaml`
+
 ```yaml
 ---
 name: ge002_up
