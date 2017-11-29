@@ -3,7 +3,11 @@
 ### Napalm packのインストール(@st2-node)
 以下のコマンドを実行してください。
 
-`$ st2 pack install napalm`
+※現時点で未だPRがマージされていないため、レポジトリ指定でインストール
+
+`$ st2 pack install https://github.com/userlocalhost/stackstorm-napalm=action/loadconfig`
+
+<strike>`$ st2 pack install napalm`</strike>
 
 インストールが完了したら、以下のコマンドでActionが追加されたことを確認してください。
 
@@ -206,7 +210,7 @@ Part2で実習したように、Ruleを作成することによってvSRXへの�
 「sensuのアラートを検知したらr1のge-0/0/2をadmin upする」ように、
 Ruleに↓の内容を書いていきます。
 
-$ vim ~/handson.ge0/0/2_up.yaml
+$ vim ~/handson.ge-002_up.yaml
 ```yaml
 ---
 name: ge002_up
@@ -217,9 +221,9 @@ trigger:
   type: sensu.event_handler
 
 criteria:
-    trigger.check.subscribers:
-        type: contains
-        pattern: SRX
+    trigger.check.name:
+        type: equals
+        pattern: 'check_SRX_inet4'
     trigger.check.status:
         type: equals
         pattern: 2
@@ -233,7 +237,7 @@ action:
 
 書き終わったら、以下を実行して有効化します。
 
-`$ st2 rule create ~/handson.ge-0/0/2_up.yaml`
+`$ st2 rule create ~/handson.ge-002_up.yaml`
 
 これで準備が整いました。
 さて、それでは早速、効果を確認してみましょう。ここでは仮に「ミスオペレーションでr1のge-0/0/2をshutdownしてしまった！」というストーリーを実施して、仕掛けたARが正しく動作するかどうかを確認してみます。
