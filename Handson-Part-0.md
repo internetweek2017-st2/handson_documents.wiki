@@ -54,7 +54,7 @@ reboot   system boot  4.10.0-38-generi Fri Nov 24 22:07   still running
 Vagrantで4台のVMがインスタンスの中で動いています。
 
 ```
-cd /path/to/vagrantfile # TODO: FIX THIS!!
+cd $HOME/handson_documents
 vagrant status
 ```
 
