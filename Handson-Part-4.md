@@ -47,7 +47,7 @@ chain:
     ref: slack.post_message
     parameters:
       message: |
-        exec admin up {{ host }}/{{ interface }} is completed.
+        exec admin up {{ hostname }}/{{ interface }} is completed.
         
         {{ interface }} status:
         ```
