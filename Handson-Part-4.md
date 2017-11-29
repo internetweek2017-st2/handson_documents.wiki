@@ -34,14 +34,14 @@ chain:
   - name: admin_up_interface
     ref: napalm.loadconfig
     parameters:
-      hostname: '{{ host }}'
+      hostname: '{{ hostname }}'
       config_text: set interfaces {{ interface }} enable
     on-success: get_interface_status
     
   - name: get_interface_status
     ref: napalm.get_interfaces
     parameters:
-      hostname: '{{ host }}'
+      hostname: '{{ hostname }}'
       interface: '{{ interface }}'
     on-success: notify_slack
     
@@ -71,7 +71,7 @@ runner_type: action-chain
 entry_point: chains/port_up.yaml
 
 parameters:
-    host:
+    hostname:
       type: string
     interface:
       type: string
