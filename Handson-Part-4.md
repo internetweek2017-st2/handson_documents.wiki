@@ -75,10 +75,6 @@ parameters:
       type: string
     interface:
       type: string
-    src_ip:
-      type: string
-    dst_ip:
-      type: string
 ```
 
 workflow、metadataの両方を作成し終わったら、以下のコマンドでWorkflowを有効にします。
@@ -107,9 +103,9 @@ trigger:
   type: sensu.event_handler
 
 criteria:
-    trigger.check.subscribers:
-        type: contains
-        pattern: SRX
+    trigger.check.name:
+        type: equals
+        pattern: 'check_SRX_inet4'
     trigger.check.status:
         type: equals
         pattern: 2
@@ -119,8 +115,6 @@ action:
   parameters:
     hostname: '172.16.0.101'
     interface: 'ge-0/0/2'
-    src_ip: '10.1.0.101'
-    dst_ip: '10.2.0.102'
 ```
 
 作成し終わったら、Part3で作成したRuleを無効化しましょう。
@@ -135,9 +129,24 @@ action:
 
 先ほど実行したように、`ge-0/0/2`をadmin downしてみます。
 
-$ st2 run napalm.loadconfig hostname='172.16.0.101' config_text='set interface ge-0/0/2 disable'
+```
+# r1にログイン
+cli
+# オペレーションモードに入っておく
 
-その後、Slackで以下の2件のメッセージが届くはずです。
+# 現状確認
+show interface terse ge-0/0/2
+show bgp summary
+
+# ge-0/0/2を落とす
+configure
+set interfaces ge-0/0/2 disable
+show | compare
+commit check
+commit and-quit
+```
+
+その後、Slackで以下のメッセージが届くはずです。
 + sensuのアラート
 + `exec admin up 172.16.0.101/ge-0/0/2 is completed.` から始まる文章
 
