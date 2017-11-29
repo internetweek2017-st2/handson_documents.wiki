@@ -80,7 +80,7 @@ vagrant sshで順にログインしていきますが、1VMずつ別のセッシ
 
 ```
 # インスタンスにログインしている状態で
-cd HOME/handson_documents
+cd $HOME/handson_documents
 vagrant ssh st2
 ```
 
@@ -120,7 +120,7 @@ https://<自身のインスタンスのIP>:8443/
 
 ```
 # インスタンスにログインしている状態で
-cd HOME/handson_documents
+cd $HOME/handson_documents
 vagrant ssh sensu
 ```
 
@@ -159,7 +159,7 @@ https://<自身のインスタンスのIP>:3000/
 
 ```
 # インスタンスにログインしている状態で
-cd HOME/handson_documents
+cd $HOME/handson_documents
 vagrant ssh r1
 ```
 
@@ -203,7 +203,7 @@ ping 2001:db8:1:234::12
 
 ```
 # インスタンスにログインしている状態で
-cd HOME/handson_documents
+cd $HOME/handson_documents
 vagrant ssh r2
 ```
 
