@@ -119,7 +119,7 @@ $ st2 run slack.post_message \
 ## Level-6 : Rule の記述
 ### 演習
 #### 定期処理ルールの設定
-st2.core.IntervalTimer を利用し 10s 間隔で 'core.local' を実行
+st2.core.IntervalTimer を利用し 60s 間隔で 'core.local' を実行
 
 * Rule ファイル (`rule_interval.yaml`) の作成
 
