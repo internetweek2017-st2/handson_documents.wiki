@@ -77,7 +77,7 @@ trigger:
 action:
     ref: "slack.post_message"
     parameters:
-        message: ">> {{trigger | to_yaml_string}}"
+        message: ">> {{ trigger }}"
         channel: test-hiroyasu-ohyama
 ```
 
