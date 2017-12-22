@@ -54,8 +54,8 @@ pack `slack` の設定を行ってください
 |:-----------:|:------|
 | channel     | test-public |
 | icon_emoji  | |
-| username    | bot-<Your Name> |
-| webhook_url | https://hooks.slack.com/services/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 |
+| username    | bot-(Your Name) |
+| webhook_url | (Slack の `Incoming Webhooks` を設定した際に表示される `Webhook URL`　) |
 | organization | internetweek-st2-hands-on |
 
 ### 解答
